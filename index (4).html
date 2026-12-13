@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Менің мақтанышым – Тәуелсіз Қазақстан! | Сынып сағаты ойыны</title>
+<meta name="description" content="11-сынып оқушыларына арналған Тәуелсіздік күні сынып сағатының ойыны: төрт кезең, үш топ, ұпай есебі және төтенше жағдайларда әрекет ету қауіпсіздік сабағы.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2300AFCA'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FEC50C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0B2447; --night-2:#071A36; --night-3:#102F5E;
+  --sky:#2CB8DA; --gold:#F5B82E; --gold-deep:#B8820F; --ivory:#F8EFDC; --ivory-2:#EFE1C2;
+  --ink:#10253F; --red:#C8382B; --ok:#1F8F5F; --bad:#C93C3C;
+  --t0:#F5B82E; --t1:#38C6E8; --t2:#EE6A4B;
+  --serif:'Noto Serif','PT Serif',Georgia,'Times New Roman',serif;
+  --sans:'Noto Sans','PT Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; font-family:var(--sans); font-size:18px; line-height:1.55; color:var(--ivory);
+  background:
+    radial-gradient(1200px 520px at 50% -120px, rgba(44,184,218,.38), transparent 70%),
+    linear-gradient(180deg,var(--night) 0%, var(--night-2) 100%);
+  background-attachment:fixed;
+  display:flex; flex-direction:column;
+}
+.grow{flex:1 0 auto; width:min(1180px,100% - 28px)}
+.bgorn{position:fixed; inset:0; width:100%; height:100%; opacity:.07; pointer-events:none; z-index:0}
+.band{display:block; width:100%; height:34px; background:var(--night-2); border-block:2px solid var(--gold); position:relative; z-index:2}
+.wrap{position:relative; z-index:1; width:min(1180px,100% - 28px); margin-inline:auto}
+
+/* Top bar */
+.top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0 10px}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.brand svg{flex:none; width:64px; height:44px; border-radius:3px; box-shadow:0 0 0 2px var(--gold)}
+.brand b{font-family:var(--serif); font-weight:800; font-size:1.05rem; color:var(--gold); display:block; line-height:1.2}
+.brand span{font-size:.86rem; color:#bcd3ee}
+.tools{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+.tool{font:inherit; font-size:.85rem; color:var(--ivory); background:rgba(255,255,255,.07); border:1px solid rgba(245,184,46,.55); border-radius:999px; padding:7px 14px; cursor:pointer; transition:background .15s}
+.tool:hover{background:rgba(245,184,46,.22)}
+.tool[aria-pressed="false"]{opacity:.65}
+:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+
+/* Scoreboard */
+.board{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:18px}
+.team{
+  position:relative; background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.18); border-top:5px solid var(--tc); border-radius:10px;
+  padding:10px 14px 10px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; column-gap:12px; overflow:hidden;
+}
+.mark{width:46px; height:46px; border-radius:50%; background:var(--tc); color:var(--night); font-family:var(--serif); font-weight:900; font-size:1.5rem; display:grid; place-items:center; box-shadow:0 0 0 3px var(--night),0 0 0 5px var(--tc)}
+.tn{font-family:var(--serif); font-weight:800; font-size:1.1rem; line-height:1.15; overflow-wrap:anywhere}
+.tsub{font-size:.78rem; color:#bcd3ee}
+.ts{font-family:var(--serif); font-weight:900; font-size:clamp(2rem,4.4vw,3.2rem); line-height:1; color:var(--tc); font-variant-numeric:tabular-nums; min-width:2ch; text-align:right}
+.adj{grid-column:1 / -1; display:flex; gap:6px; justify-content:flex-end; margin-top:4px}
+.adj button{font:inherit; font-size:.8rem; line-height:1; width:34px; height:24px; border-radius:6px; border:1px solid rgba(255,255,255,.3); background:rgba(0,0,0,.25); color:var(--ivory); cursor:pointer}
+.adj button:hover{background:rgba(245,184,46,.3)}
+.crown{width:19px; height:19px; fill:var(--gold); vertical-align:-3px; margin-left:6px}
+.team.pop .ts{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.float{position:absolute; right:14px; top:-2px; font-family:var(--serif); font-weight:900; font-size:1.5rem; animation:floatup 1.2s ease-out forwards; pointer-events:none}
+.float.plus{color:#7CF0B2} .float.minus{color:#FF8A8A}
+@keyframes floatup{from{transform:translateY(8px);opacity:0}15%{opacity:1}to{transform:translateY(-22px);opacity:0}}
+
+/* Panel (kilem frame) */
+.panel{
+  position:relative; background:var(--ivory); color:var(--ink); border-radius:6px;
+  padding:clamp(20px,3.4vw,40px); margin-bottom:30px;
+  box-shadow:0 0 0 3px var(--night), 0 0 0 5px var(--gold), 0 24px 50px rgba(0,0,0,.4);
+}
+.panel::before{content:""; position:absolute; inset:9px; border:1px solid rgba(184,130,15,.55); border-radius:3px; pointer-events:none}
+.panel > *{position:relative}
+.panel .gem{position:absolute; width:18px; height:18px; z-index:1}
+.gem.tl{left:3px; top:3px} .gem.tr{right:3px; top:3px} .gem.bl{left:3px; bottom:3px} .gem.br{right:3px; bottom:3px}
+h1,h2,h3{font-family:var(--serif); margin:0; line-height:1.2}
+.hero{display:grid; grid-template-columns:1.25fr .9fr; gap:clamp(18px,4vw,48px); align-items:center}
+.date{display:inline-flex; align-items:center; gap:10px; background:var(--night); color:var(--gold); font-weight:700; border-radius:999px; padding:6px 16px 6px 8px; font-size:.95rem}
+.date i{font-style:normal; background:var(--gold); color:var(--night); border-radius:999px; padding:2px 10px; font-family:var(--serif); font-weight:900}
+.hero h1{font-weight:900; font-size:clamp(2rem,4.8vw,3.6rem); letter-spacing:-.01em; margin:16px 0 12px; color:var(--night)}
+.hero h1 em{font-style:normal; color:var(--red)}
+.lead{font-size:1.1rem; max-width:34em; margin:0 0 22px}
+.shan{width:100%; max-width:380px; justify-self:center; display:block}
+.shan .draw{stroke-dasharray:600; stroke-dashoffset:600; animation:draw 2.2s .15s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.teamset{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:6px 0 22px}
+.field{display:block}
+.field span{display:flex; align-items:center; gap:8px; font-size:.85rem; font-weight:700; margin-bottom:5px}
+.field span b{width:22px; height:22px; border-radius:50%; background:var(--tc); display:grid; place-items:center; font-family:var(--serif); font-size:.8rem; color:var(--night)}
+.field input{width:100%; font:inherit; font-weight:700; padding:10px 12px; border:2px solid var(--ink); border-radius:8px; background:#fffaf0; color:var(--ink)}
+.btn{font:inherit; font-weight:700; font-size:1.05rem; cursor:pointer; border:none; border-radius:10px; padding:13px 26px; background:var(--gold); color:var(--night); box-shadow:0 4px 0 var(--gold-deep); transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translateY(-2px); box-shadow:0 6px 0 var(--gold-deep)}
+.btn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--gold-deep)}
+.btn.alt{background:transparent; color:var(--ink); border:2px solid var(--ink); box-shadow:none}
+.btn.alt:hover{background:rgba(16,37,63,.08)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none}
+.row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+
+/* Stage map */
+.maphead{display:flex; justify-content:space-between; align-items:end; gap:16px; flex-wrap:wrap; margin-bottom:18px}
+.maphead h2{font-size:clamp(1.6rem,3.2vw,2.3rem); font-weight:900; color:var(--night)}
+.stages{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+.stage{position:relative; background:#fffaf0; border:2px solid var(--ink); border-radius:10px; padding:18px 16px 16px; display:flex; flex-direction:column; gap:8px; text-align:left; font:inherit; color:var(--ink); cursor:pointer; transition:transform .15s, box-shadow .15s}
+.stage:hover{transform:translateY(-4px); box-shadow:0 10px 0 rgba(16,37,63,.18)}
+.stage .no{width:46px; height:46px; border-radius:50%; background:var(--night); color:var(--gold); font-family:var(--serif); font-weight:900; font-size:1.4rem; display:grid; place-items:center; box-shadow:0 0 0 3px var(--ivory),0 0 0 5px var(--gold)}
+.stage h3{font-size:1.25rem; font-weight:800; color:var(--night)}
+.stage p{margin:0; font-size:.95rem}
+.stage .tag{margin-top:auto; font-weight:700; font-size:.88rem; color:var(--red)}
+.stage.done{background:#eaf7ee; border-color:var(--ok)}
+.stage.done .no{background:var(--ok); color:#fff}
+.stage.done .tag{color:var(--ok)}
+.stage.next{border-color:var(--red); box-shadow:0 0 0 4px rgba(200,56,43,.2)}
+
+/* Round */
+.rhead{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+.crumb{font-weight:700; font-size:.95rem; color:var(--gold-deep)}
+.turn{display:inline-flex; align-items:center; gap:10px; background:var(--night); color:var(--ivory); border-radius:999px; padding:6px 18px 6px 8px; font-weight:700}
+.turn b{width:30px; height:30px; border-radius:50%; background:var(--tc); color:var(--night); display:grid; place-items:center; font-family:var(--serif)}
+.dots{display:flex; gap:6px}
+.dots i{width:14px; height:14px; border-radius:50%; border:2px solid var(--ink); background:transparent}
+.dots i.on{background:var(--ink)} .dots i.cur{background:var(--gold); border-color:var(--gold-deep)}
+.q{font-weight:800; font-size:clamp(1.4rem,2.8vw,2.1rem); color:var(--night); margin-bottom:22px; max-width:30em}
+.opts{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.opt{display:flex; align-items:center; gap:14px; text-align:left; font:inherit; font-weight:700; font-size:1.15rem; color:var(--ink); background:#fffaf0; border:2px solid var(--ink); border-radius:10px; padding:14px 16px; min-height:66px; cursor:pointer; transition:transform .12s, background .12s}
+.opt:hover:not([disabled]){transform:translateY(-2px); background:#fff3d2}
+.opt .l{flex:none; width:36px; height:36px; border-radius:50%; background:var(--night); color:var(--gold); display:grid; place-items:center; font-family:var(--serif); font-weight:900}
+.opt.ok{background:#d8f3e3; border-color:var(--ok)} .opt.ok .l{background:var(--ok); color:#fff}
+.opt.bad{background:#fbdcdc; border-color:var(--bad)} .opt.bad .l{background:var(--bad); color:#fff}
+.opt[disabled]{cursor:default}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opts.tf .opt{justify-content:center; font-size:1.5rem; min-height:92px; font-family:var(--serif); font-weight:800}
+.fb{margin-top:20px; min-height:2rem}
+.info{border-left:6px solid var(--gold); background:#fff3d2; border-radius:0 8px 8px 0; padding:12px 16px; margin:0 0 16px}
+.info b{font-family:var(--serif)}
+.verdict{font-family:var(--serif); font-weight:900; font-size:1.4rem; margin-bottom:8px}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+
+/* Buzzer */
+.buzzers{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:6px}
+.buzz{font:inherit; cursor:pointer; border:none; border-radius:14px; padding:20px 12px; background:var(--tc); color:var(--night); box-shadow:0 6px 0 rgba(0,0,0,.28); font-family:var(--serif); font-weight:900; font-size:1.3rem; display:flex; flex-direction:column; gap:4px; align-items:center; transition:transform .1s, box-shadow .1s}
+.buzz small{font-family:var(--sans); font-weight:700; font-size:.8rem; opacity:.75}
+.buzz:hover:not([disabled]){transform:translateY(-3px)}
+.buzz:active:not([disabled]){transform:translateY(4px); box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.buzz[disabled]{filter:grayscale(1); opacity:.4; cursor:not-allowed}
+
+/* Order */
+.steps{display:grid; gap:10px; grid-template-columns:1fr 1fr}
+.step{display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-weight:500; font-size:1.02rem; color:var(--ink); background:#fffaf0; border:2px solid var(--ink); border-radius:10px; padding:12px 14px; cursor:pointer; min-height:72px; transition:transform .12s}
+.step:hover:not([disabled]){transform:translateY(-2px); background:#fff3d2}
+.step .n{flex:none; width:32px; height:32px; border-radius:50%; border:2px dashed var(--ink); display:grid; place-items:center; font-family:var(--serif); font-weight:900}
+.step.ok{background:#d8f3e3; border-color:var(--ok)} .step.ok .n{border:2px solid var(--ok); background:var(--ok); color:#fff}
+.step.bad{animation:shake .5s; background:#fbdcdc; border-color:var(--bad)}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.meter{height:12px; border-radius:999px; background:rgba(16,37,63,.15); overflow:hidden; margin:0 0 16px}
+.meter i{display:block; height:100%; background:linear-gradient(90deg,var(--sky),var(--gold)); width:0; transition:width .4s}
+.scn{display:flex; gap:14px; align-items:center; margin-bottom:12px}
+.scn .ic{flex:none; width:58px; height:58px; border-radius:12px; background:var(--night); color:var(--gold); display:grid; place-items:center; font-size:1.7rem}
+
+/* Intro / done */
+.intro h2,.done h2{font-weight:900; font-size:clamp(1.8rem,3.8vw,2.9rem); color:var(--night); margin:6px 0 4px}
+.intro .sub{font-family:var(--serif); font-weight:600; font-size:1.2rem; color:var(--red); margin-bottom:16px}
+.rules{margin:0 0 22px; padding:0; list-style:none; display:grid; gap:10px; max-width:46em}
+.rules li{background:#fffaf0; border:1.5px solid rgba(16,37,63,.35); border-radius:8px; padding:10px 14px}
+.assign{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 22px}
+.assign div{border-radius:8px; padding:10px 12px; background:#fffaf0; border:2px solid var(--tc); font-weight:700}
+.assign small{display:block; font-weight:500; color:#41566e}
+.bars{display:grid; gap:12px; margin:18px 0 24px; max-width:44em}
+.bar{display:grid; grid-template-columns:9em 1fr 3.5em; gap:12px; align-items:center; font-weight:700}
+.bar .tr{height:22px; border-radius:999px; background:rgba(16,37,63,.14); overflow:hidden}
+.bar .tr i{display:block; height:100%; background:var(--tc); border-radius:999px; width:0; transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar em{font-style:normal; font-family:var(--serif); font-weight:900; text-align:right}
+
+/* Final */
+.final{text-align:center}
+.final h2{font-weight:900; font-size:clamp(1.9rem,4.4vw,3.3rem); color:var(--night)}
+.final .congrats{font-family:var(--serif); font-weight:600; font-size:1.25rem; color:var(--red); margin:6px 0 24px}
+.podium{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:end; max-width:760px; margin:0 auto 28px}
+.pod{display:flex; flex-direction:column; align-items:center; gap:6px}
+.pod .who{font-family:var(--serif); font-weight:800; font-size:1.2rem; overflow-wrap:anywhere}
+.pod .pts{font-family:var(--serif); font-weight:900; font-size:2rem; color:var(--night)}
+.pod .blk{width:100%; border-radius:10px 10px 0 0; background:var(--tc); display:grid; place-items:start center; padding-top:10px; font-family:var(--serif); font-weight:900; font-size:2.4rem; color:var(--night); box-shadow:inset 0 -8px 0 rgba(0,0,0,.12)}
+.winner-note{max-width:40em; margin:0 auto 26px; font-size:1.1rem}
+#confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:50}
+
+.foot{padding:6px 0 22px; text-align:center; font-size:.85rem; color:#9db8d8}
+
+/* Modal */
+.modal{position:fixed; inset:0; background:rgba(4,12,28,.7); display:none; place-items:center; z-index:60; padding:16px}
+.modal.on{display:grid}
+.modal .box{background:var(--ivory); color:var(--ink); border-radius:10px; padding:26px; max-width:440px; box-shadow:0 0 0 3px var(--night),0 0 0 5px var(--gold)}
+.modal h3{font-size:1.4rem; margin-bottom:8px}
+
+@media (max-width:900px){
+  .stages{grid-template-columns:1fr 1fr}
+  .hero{grid-template-columns:1fr}
+  .shan{max-width:240px; order:-1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .board{gap:8px}
+  .team{grid-template-columns:1fr; padding:8px 6px; text-align:center; row-gap:0}
+  .mark,.tsub{display:none}
+  .tn{font-size:.95rem}
+  .ts{text-align:center; font-size:2rem}
+  .adj{justify-content:center}
+  .adj button{width:30px}
+  .top{flex-direction:column; align-items:flex-start}
+  .tools{justify-content:flex-start}
+  .opts,.steps,.teamset,.assign,.stages{grid-template-columns:1fr}
+  .buzzers{grid-template-columns:1fr}
+  .bar{grid-template-columns:6em 1fr 3em}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+  .shan .draw{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- Ою-өрнек үлгілері -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="horn" d="M24 17 C24 8 33 5 36 10 C38.5 14.5 34 18 31 15.5"/>
+    <pattern id="orn" width="48" height="34" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F5B82E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#horn"/>
+        <use href="#horn" transform="rotate(90 24 17)"/>
+        <use href="#horn" transform="rotate(180 24 17)"/>
+        <use href="#horn" transform="rotate(270 24 17)"/>
+        <path d="M24 12.5 L28.5 17 L24 21.5 L19.5 17 Z" fill="#2CB8DA" stroke="#2CB8DA"/>
+      </g>
+    </pattern>
+    <symbol id="gem" viewBox="0 0 20 20"><path d="M10 1 L19 10 L10 19 L1 10 Z" fill="#F5B82E" stroke="#B8820F" stroke-width="1.2"/><path d="M10 6 L14 10 L10 14 L6 10 Z" fill="#C8382B"/></symbol>
+    <symbol id="crown" viewBox="0 0 24 24"><path d="M3 19 L2 7 L8 12 L12 4 L16 12 L22 7 L21 19 Z"/></symbol>
+    <symbol id="flag" viewBox="0 0 120 80">
+      <rect width="120" height="80" fill="#00AFCA"/>
+      <g fill="#FEC50C" stroke="#FEC50C" stroke-linecap="round">
+        <circle cx="64" cy="31" r="10"/>
+        <g stroke-width="2.4"><path d="M64 15 V11 M64 47 V51 M48 31 H44 M80 31 H84 M52.7 19.7 L49.9 16.9 M75.3 42.3 L78.1 45.1 M52.7 42.3 L49.9 45.1 M75.3 19.7 L78.1 16.9"/></g>
+        <path stroke="none" d="M32 58 C44 46 54 49 64 54 C74 49 84 46 96 58 C86 56 77 58 70 63 C68 66 66 70 64 73 C62 70 60 66 58 63 C51 58 42 56 32 58 Z"/>
+        <g stroke="none"><path d="M0 0 H14 V80 H0 Z" fill="#FEC50C"/></g>
+      </g>
+      <g fill="none" stroke="#00AFCA" stroke-width="1.6" stroke-linecap="round">
+        <path d="M7 6 C3 9 5 12 7 11 M7 6 C11 9 9 12 7 11"/>
+        <path d="M7 24 C3 27 5 30 7 29 M7 24 C11 27 9 30 7 29"/>
+        <path d="M7 42 C3 45 5 48 7 47 M7 42 C11 45 9 48 7 47"/>
+        <path d="M7 60 C3 63 5 66 7 65 M7 60 C11 63 9 66 7 65"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<svg class="bgorn" aria-hidden="true"><rect width="100%" height="100%" fill="url(#orn)"/></svg>
+
+<svg class="band" aria-hidden="true"><rect width="100%" height="100%" fill="url(#orn)"/></svg>
+
+<div class="wrap grow">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 120 80" aria-hidden="true"><use href="#flag"/></svg>
+      <div><b>Тәуелсіздік күні · 35 жыл</b><span>11-сынып · Сынып сағаты ойыны</span></div>
+    </div>
+    <div class="tools">
+      <button class="tool" data-act="sound" id="soundBtn" aria-pressed="true">Дыбыс қосулы</button>
+      <button class="tool" data-act="full">Толық экран</button>
+      <button class="tool" data-act="reset">Басынан бастау</button>
+    </div>
+  </header>
+
+  <section class="board" id="board" aria-label="Топтардың ұпайлары"></section>
+
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<footer class="foot wrap">
+  Менің мақтанышым – Тәуелсіз Қазақстан! · 16 желтоқсан · Қазақстан Республикасының Тәуелсіздік күні
+</footer>
+<svg class="band" aria-hidden="true"><rect width="100%" height="100%" fill="url(#orn)"/></svg>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <h3 id="mt">Ойынды басынан бастаймыз ба?</h3>
+    <p>Барлық ұпайлар мен аяқталған кезеңдер өшіріледі.</p>
+    <div class="row">
+      <button class="btn" data-act="reset-yes">Иә, басынан бастау</button>
+      <button class="btn alt" data-act="reset-no">Жоқ, жалғастыру</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- Деректер ---------- */
+const KEY = 'tauelsizdik-sait-v1';
+const LETTERS = ['А','Ә','Б','В'];
+const TC = ['#F5B82E','#38C6E8','#EE6A4B'];
+const NAMES = ['Қыран','Тұлпар','Бәйтерек'];
+const MARK = ['Қ','Т','Б'];
+
+const STAGES = [
+  {
+    name:'Тарих шежіресі', sub:'Тәуелсіздікке апарған жол',
+    desc:'Күрделі сұрақтар: жылдарды жаттап қана қоймай, оқиғалардың себебі мен салдарын ойластырып жауап беріңдер.',
+    rules:['Алты сұрақ қойылады, әр топқа екіден кезек келеді.','Жауап берместен бұрын ойланыңдар: кейбір жауаптар бір-біріне өте ұқсас.','Дұрыс жауап үшін 10 ұпай беріледі. Жауаптан кейін «Білесің бе?» мәліметі шығады.'],
+    pts:10,
+    rounds:[
+      {type:'mcq', q:'1990 жылғы 25 қазандағы құжат пен 1991 жылғы 16 желтоқсандағы құжаттың айырмашылығын қай жауап дұрыс сипаттайды?',
+       opts:['Екеуі де бір құжат, тек аты басқа','1990 жылы – егемендік декларациясы, 1991 жылы – тәуелсіздік туралы Конституциялық заң','1990 жылы – Конституция, 1991 жылы – Әнұран туралы заң','1990 жылы – тәуелсіздік туралы заң, 1991 жылы – егемендік декларациясы'], ans:1,
+       info:'Алдымен, 1990 жылы 25 қазанда республиканың мемлекеттік егемендігі жарияланды. Бір жылдан кейін, 1991 жылы 16 желтоқсанда, мемлекеттік тәуелсіздік туралы Конституциялық заң қабылданды.'},
+      {type:'mcq', q:'1990 жылғы Мемлекеттік егемендік туралы декларация қабылданған 25 қазан күні бүгін қандай мереке ретінде аталады?',
+       opts:['Астана күні','Республика күні','Ұлттық валюта күні','Халық бірлігі күні'], ans:1,
+       info:'25 қазан – Республика күні. Бұл күн егемендік декларациясының қабылдануымен байланысты.'},
+      {type:'mcq', q:'Оқиғаларды ескіден жаңаға қарай дұрыс ретпен таңдаңдар: Желтоқсан оқиғасы, Егемендік декларациясы, Тәуелсіздік туралы заң, Теңгенің енгізілуі.',
+       opts:['Егемендік декларациясы → Желтоқсан оқиғасы → Тәуелсіздік заңы → Теңге','Желтоқсан оқиғасы → Егемендік декларациясы → Тәуелсіздік заңы → Теңге','Желтоқсан оқиғасы → Тәуелсіздік заңы → Егемендік декларациясы → Теңге','Желтоқсан оқиғасы → Егемендік декларациясы → Теңге → Тәуелсіздік заңы'], ans:1,
+       info:'Дұрыс реті: 1986 жылы Желтоқсан оқиғасы, 1990 жылы Егемендік декларациясы, 1991 жылы Тәуелсіздік заңы, 1993 жылы теңгенің енгізілуі.'},
+      {type:'mcq', q:'Тәуелсіз мемлекет халықаралық қауымдастықта мойындалуының маңызды қадамы – БҰҰ-ға мүшелік. Қазақстан БҰҰ-ға қай жылы мүше болды?',
+       opts:['1991 жылы','1992 жылы','1995 жылы','1997 жылы'], ans:1,
+       info:'Қазақстан 1992 жылы 2 наурызда Біріккен Ұлттар Ұйымына мүше болды.'},
+      {type:'mcq', q:'Ұлттық валютаның – теңгенің енгізілуі тәуелсіздіктің қай жағын ең алдымен нығайтты?',
+       opts:['Мәдени дербестікті','Экономикалық және қаржылық дербестікті','Әскери одақтарды','Халықаралық спорттағы жетістіктерді'], ans:1,
+       info:'Теңге 1993 жылы 15 қарашада айналымға енгізілді. Өз валютасы – мемлекеттің қаржылық егемендігінің белгісі.'},
+      {type:'mcq', q:'1997 жылы астана болып жарияланған кезде бұл қала қалай аталатын (1998 жылы оған Астана есімі берілді)?',
+       opts:['Целиноград','Ақмола','Көкшетау','Қостанай'], ans:1,
+       info:'1997 жылы Ақмола астана болып жарияланды, ал 1998 жылы қала Астана деп аталды.'}
+    ]
+  },
+  {
+    name:'Рәміздер сыры', sub:'Рас па, жалған ба?',
+    desc:'Тұжырымдар алдамшы болуы мүмкін. Ойланып, рас-жалғанын анықтаңдар.',
+    rules:['Алты тұжырым оқылады, әр топқа екіден кезек келеді.','Тұжырым рас болса – «Рас», қате болса – «Жалған» деп жауап беріңдер.','Дұрыс жауап үшін 10 ұпай беріледі.'],
+    pts:10,
+    rounds:[
+      {type:'tf', q:'Қазақстан Туындағы күн, қыран және сол жақтағы өрнек – бәрі де бірдей алтын түсті.', ans:true, info:'Көгілдір өрісте күн, қыран және ою-өрнек алтын түспен бейнеленген.'},
+      {type:'tf', q:'Елтаңбаның жоғарғы жағында жұлдыз бейнеленген.', ans:true, info:'Елтаңбаның жоғарғы жағында жұлдыз бар, ал шаңырақты қанатты тұлпарлар қоршап тұр.'},
+      {type:'tf', q:'Қазақстан Туының ұзындығы оның енінен екі есе артық.', ans:true, info:'Тудың ені мен ұзындығының қатынасы – 1:2.'},
+      {type:'tf', q:'Мемлекеттік Әнұранның музыкасын жазған композитор – Құрманғазы.', ans:false, info:'Құрманғазы – атақты күйші. Әнұранның музыкасы – Шәмші Қалдаяқовтың «Менің Қазақстаным» әні.'},
+      {type:'tf', q:'Қыран бейнеленген ту әлемде тек Қазақстанда ғана бар.', ans:false, info:'Қыран көптеген елдердің рәміздерінде кездеседі, мысалы, Мексика мен Албания рәміздерінде. Әр елде оның мағынасы өзінше.'},
+      {type:'tf', q:'«Менің Қазақстаным» әні Мемлекеттік Әнұран ретінде 2006 жылдан бастап орындалады.', ans:true, info:'«Менің Қазақстаным» 2006 жылдан бастап Мемлекеттік Әнұран мәртебесінде.'}
+    ]
+  },
+  {
+    name:'Тұлпар жарысы', sub:'Кім жылдам?',
+    desc:'Жылдамдық пен ойлау сайысы. Түймені бірінші басқан топ жауап береді. Асығыс жауап қателікке әкелуі мүмкін.',
+    rules:['Сұрақ оқылады. Өз түймеңді бірінші бас (немесе 1, 2, 3 пернелерін).','Дұрыс жауап – 15 ұпай, қате жауап – 5 ұпай шегеріледі.','Қателескен топ осы сұрақтан шығады, қалған топтар жауап бере алады.'],
+    pts:15,
+    rounds:[
+      {type:'buzz', q:'Мына су айдындарының қайсысы толығымен Қазақстан аумағында орналасқан?', opts:['Каспий теңізі','Арал теңізі','Балқаш көлі','Ыстықкөл'], ans:2,
+       info:'Балқаш толық Қазақстан аумағында. Көлдің батыс бөлігі тұщы, шығыс бөлігі тұзды. Каспий мен Арал бірнеше елдің аумағымен шектеседі.'},
+      {type:'buzz', q:'Қазақстанның ең биік нүктесі қай тау жүйесінде орналасқан?', opts:['Алтай','Тянь-Шань','Орал','Мұғалжар'], ans:1,
+       info:'Хан Тәңірі шыңы (шамамен 7 мың метр) Тянь-Шаньда, Қазақстан мен Қырғызстан шекарасында орналасқан.'},
+      {type:'buzz', q:'1961 жылы адамзат тарихындағы тұңғыш ғарышкер Юрий Гагарин ұшқан ғарыш айлағы Қазақстанның қай облысында орналасқан?', opts:['Ақтөбе','Қарағанды','Маңғыстау','Қызылорда'], ans:3,
+       info:'Байқоңыр – Қызылорда облысында. Бұл кешен Қазақстан аумағында орналасқан және Ресейге жалға берілген.'},
+      {type:'buzz', q:'1465 жылы Қазақ хандығының негізін қалаған сұлтандар кімдер?', opts:['Абылай мен Кенесары','Қасым мен Есім','Керей мен Жәнібек','Тәуке мен Абылай'], ans:2,
+       info:'Қазақ хандығы тарихта Керей мен Жәнібек сұлтандар бастаған бірлестіктен құрылды деп есептеледі.'},
+      {type:'buzz', q:'Домбыра мен қобызды ажырататын басты белгі қайсы?', opts:['Домбыра – ысқышпен, қобыз – шертіп тартылады','Домбыра – шертіп, қобыз – ысқышпен тартылады','Екеуі де ысқышпен тартылады','Екеуі де үрлемелі аспап'], ans:1,
+       info:'Домбыра – екі ішекті шертпелі аспап, ал қобыз – ысқышпен тартылатын көне аспап.'},
+      {type:'buzz', q:'Қазақстанның шекарасы қай көрші елмен ең ұзын?', opts:['Қытай','Өзбекстан','Қырғызстан','Ресей'], ans:3,
+       info:'Қазақстан–Ресей шекарасының ұзындығы 7 мың километрден асады. Бұл – әлемдегі ең ұзын құрлықтағы шекаралардың бірі.'}
+    ]
+  },
+  {
+    name:'Сабыр сыны', sub:'Төтенше жағдайларда әрекет ете білу',
+    desc:'Қауіпсіздік сабағы: өрт, жер сілкінісі, газ иісі кезіндегі дұрыс әрекеттер. Тізбекте қауіпті, артық әрекеттер де жасырынған.',
+    rules:['А бөлімі. Әр топ өз жағдаятындағы әрекеттерді дұрыс ретпен басады: әр дұрыс қадам +4 ұпай, қате қадам −1 ұпай, қатесіз орындаса +5 бонус.','Тізбекте артық, қауіпті әрекеттер де бар. Оларды таңдау қате болып саналады (−1).','Б бөлімі. Жедел қызмет нөмірлері туралы әр топқа бір жағдаяттық сұрақ беріледі (+10 ұпай).'],
+    pts:10,
+    rounds:[
+      {type:'order', team:0, icon:'🔥', title:'Жағдаят: өрт', text:'Сабақ кезінде мектеп дәлізінде түтін иісі сезілді, өрт дабылы қосылды. Әрекеттерді дұрыс ретпен қойыңдар. Назар аударыңдар: тізбекте қауіпті, артық әрекеттер де бар.',
+       steps:['Дабыл қағып, айналадағыларға дереу хабарла','101 немесе 112 нөміріне қоңырау шалып, мекенжайыңды айт','Лифтіні қолданбай, эвакуация жоспарымен шығу жолымен шық','Түтін болса, еңкейіп жүр, ауыз бен мұрынды дымқыл матамен жап','Ғимараттан шығып, жиналу орнына бар','Санақ кезінде мұғалімге аман екеніңді хабарла'],
+       fakes:['Жеке заттарыңды жинау үшін сыныпқа қайта орал','Қауіпті жерде тұрып, өртті бейнеге түсір']},
+      {type:'order', team:1, icon:'🏚', title:'Жағдаят: жер сілкінісі', text:'Сыныпта отырғанда еден селкілдеп, діріл басталды. Әрекеттерді дұрыс ретпен қойыңдар. Назар аударыңдар: тізбекте қауіпті, артық әрекеттер де бар.',
+       steps:['Сабыр сақта, жүгірме және дүрбелеңге түспе','Терезе, шкаф және ауыр заттардан алыстап, берік үстел астына жасырын','Бас пен мойынды қолыңмен қорға','Діріл толық тоқтағанша орныңда күт','Лифтіні қолданбай, нұсқау бойынша ғимараттан шық','Ғимарат, бағана және электр сымдарынан алыс жиналу орнына бар'],
+       fakes:['Терезеге жақындап, не болып жатқанын қара','Лифтіге мініп, тезірек төменге түс']},
+      {type:'order', team:2, icon:'💨', title:'Жағдаят: газ иісі', text:'Үйде немесе асханада газ иісі сезілді. Әрекеттерді дұрыс ретпен қойыңдар. Назар аударыңдар: тізбекте қауіпті, артық әрекеттер де бар.',
+       steps:['От жақпа, электр ауыстырғыштарды қоспа','Терезелер мен есіктерді ашып, ауа жібер','Барлығын ертіп, қауіпті бөлмеден шық','Қауіпсіз жерден 104 немесе 112 нөміріне хабарла','Басқаларды қауіпті жерге жақындатпай, мамандарды күт','Мамандар рұқсат бергенше қайта кірме'],
+       fakes:['Иіс қайдан шығып жатқанын білу үшін шырпы жағып қара','Жарықты қосып, құрылғыларды тексер']},
+      {type:'mcq', team:0, q:'Көрші бөлмеден түтін шығып жатыр, өрт сөнетін емес. Қай нөмір дәл өрт сөндіру қызметіне тікелей қоңырау шалуға арналған?', opts:['101','102','103','104'], ans:0, info:'101 – өрт сөндіру қызметі. Бірыңғай жедел нөмір – 112.'},
+      {type:'mcq', team:1, q:'Досың кенет есінен танып құлады. Қай қызметті шақыруың керек?', opts:['101','102','103','104'], ans:2, info:'103 – жедел жәрдем. Қайсысын шақыру керегін білмесең, 112 нөміріне хабарлауға болады.'},
+      {type:'mcq', team:2, q:'Қандай жағдайда бірыңғай жедел нөмір 112 ең тиімді?', opts:['Тек өрт болғанда','Қай қызмет қажет екені белгісіз немесе бірнеше қызмет бірден қажет болғанда','Тек қылмыс болғанда','Тек газ иісі сезілгенде'], ans:1, info:'112 арқылы қажетті жедел қызметке қосылуға болады. Сабырмен мекенжайыңды және не болғанын айт.'}
+    ]
+  }
+];
+
+/* ---------- Күй ---------- */
+const fresh = () => ({
+  teams: NAMES.map(n => ({name:n, score:0})),
+  done:[false,false,false,false],
+  sp:[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],
+  sound:true
+});
+const load = () => { try { const j = JSON.parse(localStorage.getItem(KEY)); return (j && j.teams && j.teams.length === 3) ? j : null; } catch (e) { return null; } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let S = load() || fresh();
+let screen = 'start';
+let cur = {stage:0, i:0};
+
+const $ = (s, r = document) => r.querySelector(s);
+const view = $('#view');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const tname = i => S.teams[i].name || NAMES[i];
+const hasProgress = () => S.done.some(Boolean) || S.teams.some(t => t.score > 0);
+
+/* ---------- Дыбыс ---------- */
+let actx = null;
+function tone(seq) {
+  if (!S.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    let t = actx.currentTime;
+    seq.forEach(([f, d, type, v]) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v || 0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + d + 0.02); t += d * 0.85;
+    });
+  } catch (e) {}
+}
+const sOk = () => tone([[523,.12],[659,.12],[784,.22]]);
+const sBad = () => tone([[220,.22,'sawtooth',.12],[165,.3,'sawtooth',.12]]);
+const sBuzz = () => tone([[880,.12,'square',.1]]);
+const sWin = () => tone([[523,.14],[659,.14],[784,.14],[1047,.4]]);
+
+/* ---------- Ұпай тақтасы ---------- */
+function renderBoard(flash, delta) {
+  const max = Math.max(...S.teams.map(t => t.score));
+  $('#board').innerHTML = S.teams.map((t, i) => `
+    <article class="team" style="--tc:${TC[i]}" data-team="${i}">
+      <div class="mark" aria-hidden="true">${MARK[i]}</div>
+      <div><div class="tn">${esc(tname(i))}${max > 0 && t.score === max ? '<svg class="crown" role="img" aria-label="Көш бастап тұр"><use href="#crown"/></svg>' : ''}</div><div class="tsub">ұпай</div></div>
+      <div class="ts" aria-live="polite">${t.score}</div>
+      <div class="adj">
+        <button data-act="adj" data-t="${i}" data-d="-5" aria-label="${esc(tname(i))}: 5 ұпай азайту" title="−5">−5</button>
+        <button data-act="adj" data-t="${i}" data-d="5" aria-label="${esc(tname(i))}: 5 ұпай қосу" title="+5">+5</button>
+      </div>
+    </article>`).join('');
+  if (flash != null) {
+    const card = $(`.team[data-team="${flash}"]`);
+    if (card) {
+      card.classList.add('pop');
+      if (delta) { const f = document.createElement('span'); f.className = 'float ' + (delta > 0 ? 'plus' : 'minus'); f.textContent = (delta > 0 ? '+' : '−') + Math.abs(delta); card.appendChild(f); }
+    }
+  }
+}
+function add(t, p) {
+  const before = S.teams[t].score;
+  S.teams[t].score = Math.max(0, before + p);
+  const real = S.teams[t].score - before;
+  S.sp[cur.stage][t] += real;
+  save(); renderBoard(t, real || p);
+}
+
+/* ---------- Көрініс ---------- */
+function show(html, focus = true) {
+  view.innerHTML = html;
+  if (focus) { view.focus({preventScroll:true}); window.scrollTo({top:0, behavior:'smooth'}); }
+}
+const gems = '<svg class="gem tl" aria-hidden="true"><use href="#gem"/></svg><svg class="gem tr" aria-hidden="true"><use href="#gem"/></svg><svg class="gem bl" aria-hidden="true"><use href="#gem"/></svg><svg class="gem br" aria-hidden="true"><use href="#gem"/></svg>';
+const panel = (inner, cls = '') => `<section class="panel ${cls}">${gems}${inner}</section>`;
+
+const SHANYRAK = `
+<svg class="shan" viewBox="0 0 200 200" role="img" aria-label="Шаңырақ">
+  <circle cx="100" cy="100" r="94" fill="#0B2447"/>
+  <g fill="none" stroke="#F5B82E" stroke-linecap="round">
+    <circle class="draw" cx="100" cy="100" r="90" stroke-width="7"/>
+    <circle class="draw" cx="100" cy="100" r="80" stroke-width="1.5"/>
+    <g class="draw" stroke-width="1.6">
+      ${Array.from({length:24}, (_, i) => { const a = i * 15 * Math.PI / 180; return `<path d="M${(100+30*Math.cos(a)).toFixed(1)} ${(100+30*Math.sin(a)).toFixed(1)} L${(100+78*Math.cos(a)).toFixed(1)} ${(100+78*Math.sin(a)).toFixed(1)}"/>`; }).join('')}
+    </g>
+    <g class="draw" stroke-width="5"><path d="M100 10 V190 M10 100 H190"/></g>
+    <circle class="draw" cx="100" cy="100" r="34" stroke-width="3"/>
+  </g>
+  <circle cx="100" cy="100" r="22" fill="#00AFCA"/>
+  <circle cx="100" cy="100" r="12" fill="#FEC50C"/>
+  <g stroke="#FEC50C" stroke-width="2.4" stroke-linecap="round">
+    ${Array.from({length:12}, (_, i) => { const a = i * 30 * Math.PI / 180; return `<path d="M${(100+15*Math.cos(a)).toFixed(1)} ${(100+15*Math.sin(a)).toFixed(1)} L${(100+20*Math.cos(a)).toFixed(1)} ${(100+20*Math.sin(a)).toFixed(1)}"/>`; }).join('')}
+  </g>
+</svg>`;
+
+function vStart() {
+  screen = 'start';
+  show(panel(`
+    <div class="hero">
+      <div>
+        <span class="date"><i>35</i> 16 желтоқсан · Тәуелсіздік күні</span>
+        <h1>Менің мақтанышым – <em>Тәуелсіз Қазақстан!</em></h1>
+        <p class="lead">Төрт кезеңнен тұратын сынып сағаты ойыны. Үш топ тарих, рәміздер және қауіпсіздік білімімен сайысады. Қауіпсіздік сабағының тақырыбы: «Төтенше жағдайларда әрекет ете білу».</p>
+        <div class="teamset" role="group" aria-label="Топтардың атаулары">
+          ${[0,1,2].map(i => `<label class="field" style="--tc:${TC[i]}"><span><b>${MARK[i]}</b>${i + 1}-топ</span><input data-name="${i}" maxlength="18" value="${esc(tname(i))}" autocomplete="off"></label>`).join('')}
+        </div>
+        <div class="row">
+          <button class="btn" data-act="start">${hasProgress() ? 'Кезеңдер картасына өту' : 'Ойынды бастау'}</button>
+        </div>
+      </div>
+      ${SHANYRAK}
+    </div>`));
+}
+
+function vMap() {
+  screen = 'map';
+  const nextIdx = S.done.findIndex(d => !d);
+  const all = S.done.every(Boolean);
+  show(panel(`
+    <div class="maphead">
+      <h2>Төрт кезең</h2>
+      <button class="btn ${all ? '' : 'alt'}" data-act="final">${all ? 'Қорытындыға өту' : 'Қорытындыны көрсету'}</button>
+    </div>
+    <div class="stages">
+      ${STAGES.map((s, i) => `
+        <button class="stage ${S.done[i] ? 'done' : ''} ${i === nextIdx ? 'next' : ''}" data-act="stage" data-s="${i}">
+          <span class="no" aria-hidden="true">${S.done[i] ? '✓' : i + 1}</span>
+          <h3>${s.name}</h3>
+          <p>${s.sub}</p>
+          <span class="tag">${S.done[i] ? 'Аяқталды' : (i === nextIdx ? 'Келесі кезең' : 'Бастауға болады')}</span>
+        </button>`).join('')}
+    </div>`));
+}
+
+function vIntro(si) {
+  screen = 'intro'; cur = {stage:si, i:0};
+  const s = STAGES[si];
+  const assign = si === 3 ? `<div class="assign">${[0,1,2].map(i => `<div style="--tc:${TC[i]}">${esc(tname(i))}<small>${s.rounds[i].title.replace('Жағдаят: ', '')} жағдаяты</small></div>`).join('')}</div>` : '';
+  show(panel(`
+    <div class="intro">
+      <div class="crumb">${si + 1}-кезең</div>
+      <h2>${s.name}</h2>
+      <div class="sub">${s.sub}</div>
+      <p>${s.desc}</p>
+      <ul class="rules">${s.rules.map(r => `<li>${r}</li>`).join('')}</ul>
+      ${assign}
+      <div class="row">
+        <button class="btn" data-act="go">Кезеңді бастау</button>
+        <button class="btn alt" data-act="map">Кезеңдер картасы</button>
+      </div>
+    </div>`));
+}
+
+const head = (r, withTurn = true) => {
+  const st = STAGES[cur.stage], n = st.rounds.length;
+  const t = r.team != null ? r.team : cur.i % 3;
+  return `<div class="rhead">
+    <div class="crumb">${cur.stage + 1}-кезең · ${st.name} · ${cur.i + 1}/${n}</div>
+    ${withTurn ? `<span class="turn" style="--tc:${TC[t]}"><b>${MARK[t]}</b>Кезек: ${esc(tname(t))}</span>` : ''}
+    <div class="dots" aria-hidden="true">${st.rounds.map((_, k) => `<i class="${k < cur.i ? 'on' : k === cur.i ? 'cur' : ''}"></i>`).join('')}</div>
+  </div>`;
+};
+
+function vRound() {
+  screen = 'round';
+  window.scrollTo({top:0, behavior:'smooth'});
+  const r = STAGES[cur.stage].rounds[cur.i];
+  if (r.type === 'mcq' || r.type === 'tf') return vChoice(r);
+  if (r.type === 'buzz') return vBuzz(r);
+  if (r.type === 'order') return vOrder(r);
+}
+
+/* mcq және tf */
+function vChoice(r) {
+  const team = r.team != null ? r.team : cur.i % 3;
+  cur.team = team; cur.answered = false;
+  if (r.type === 'mcq') cur.opts = shuffle(r.opts.map((t, i) => ({t, ok: i === r.ans})));
+  show(panel(`${head(r)}
+    <h2 class="q">${esc(r.q)}</h2>
+    <div class="opts ${r.type === 'tf' ? 'tf' : ''}" id="opts">
+      ${r.type === 'tf'
+        ? `<button class="opt" data-act="pick" data-v="1">Рас</button><button class="opt" data-act="pick" data-v="0">Жалған</button>`
+        : cur.opts.map((o, i) => `<button class="opt" data-act="pick" data-v="${i}"><span class="l">${LETTERS[i]}</span><span>${esc(o.t)}</span></button>`).join('')}
+    </div>
+    <div class="fb" id="fb" aria-live="polite"></div>`));
+}
+function pick(v) {
+  if (cur.answered) return;
+  const st = STAGES[cur.stage], r = st.rounds[cur.i];
+  cur.answered = true;
+  let ok, btns = [...document.querySelectorAll('#opts .opt')];
+  if (r.type === 'tf') {
+    ok = (v === 1) === r.ans;
+    btns.forEach(b => { b.disabled = true; const bv = +b.dataset.v === 1; if (bv === r.ans) b.classList.add('ok'); else if (+b.dataset.v === v) b.classList.add('bad'); });
+  } else {
+    ok = cur.opts[v].ok;
+    btns.forEach((b, i) => { b.disabled = true; if (cur.opts[i].ok) b.classList.add('ok'); else if (i === v) b.classList.add('bad'); });
+  }
+  if (ok) { add(cur.team, st.pts); sOk(); } else { sBad(); }
+  const last = cur.i === st.rounds.length - 1;
+  $('#fb').innerHTML = `
+    <div class="verdict ${ok ? 'ok' : 'bad'}">${ok ? `Дұрыс! ${esc(tname(cur.team))} тобына +${st.pts} ұпай` : 'Қателестіңдер. Дұрыс жауап белгіленді'}</div>
+    <p class="info"><b>Білесің бе?</b> ${esc(r.info)}</p>
+    <button class="btn" data-act="next">${last ? 'Кезеңді аяқтау' : 'Келесі сұрақ'}</button>`;
+}
+
+/* Тұлпар жарысы */
+function vBuzz(r) {
+  if (!cur.b || cur.b.i !== cur.i) cur.b = {i:cur.i, locked:[false,false,false], who:null, over:false, ok:false, opts:shuffle(r.opts.map((t, i) => ({t, ok: i === r.ans})))};
+  const b = cur.b, st = STAGES[cur.stage], last = cur.i === st.rounds.length - 1;
+  let body;
+  if (b.over) {
+    body = `<div class="opts">${b.opts.map((o, i) => `<button class="opt ${o.ok ? 'ok' : ''}" disabled><span class="l">${LETTERS[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+      <div class="fb"><div class="verdict ${b.ok ? 'ok' : 'bad'}">${b.ok ? `Дұрыс! ${esc(tname(b.who))} тобына +${st.pts} ұпай` : 'Ешкім дұрыс жауап бермеді'}</div>
+      <p class="info"><b>Білесің бе?</b> ${esc(r.info)}</p>
+      <button class="btn" data-act="next">${last ? 'Кезеңді аяқтау' : 'Келесі сұрақ'}</button></div>`;
+  } else if (b.who == null) {
+    body = `<p><b>Кім жылдам?</b> Өз түймеңді бас (1, 2, 3 пернелері).</p>
+      <div class="buzzers">${[0,1,2].map(i => `<button class="buzz" style="--tc:${TC[i]}" data-act="buzz" data-t="${i}" ${b.locked[i] ? 'disabled' : ''}>${esc(tname(i))}<small>${b.locked[i] ? 'шықты' : 'перне ' + (i + 1)}</small></button>`).join('')}</div>`;
+  } else {
+    body = `<p><span class="turn" style="--tc:${TC[b.who]}"><b>${MARK[b.who]}</b>${esc(tname(b.who))} жауап береді</span></p>
+      <div class="opts">${b.opts.map((o, i) => `<button class="opt" data-act="bpick" data-v="${i}"><span class="l">${LETTERS[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
+  }
+  show(panel(`${head(r, false)}<h2 class="q">${esc(r.q)}</h2>${body}`), false);
+}
+function buzz(t) {
+  const b = cur.b; if (!b || b.over || b.who != null || b.locked[t]) return;
+  b.who = t; sBuzz(); vBuzz(STAGES[cur.stage].rounds[cur.i]);
+}
+function bpick(v) {
+  const b = cur.b, st = STAGES[cur.stage], r = st.rounds[cur.i];
+  if (!b || b.over || b.who == null) return;
+  if (b.opts[v].ok) { b.over = true; b.ok = true; add(b.who, st.pts); sOk(); }
+  else {
+    add(b.who, -5); sBad(); b.locked[b.who] = true; b.who = null;
+    if (b.locked.every(Boolean)) b.over = true;
+  }
+  vBuzz(r);
+}
+
+/* Сабыр сыны: әрекет тізбегі */
+function vOrder(r) {
+  const st = STAGES[cur.stage], team = r.team;
+  if (!cur.o || cur.o.i !== cur.i) cur.o = {i:cur.i, next:0, mistakes:0, order:shuffle(r.steps.concat(r.fakes || []).map((_, k) => k)), over:false};
+  const o = cur.o;
+  const pct = Math.round(o.next / r.steps.length * 100);
+  show(panel(`${head(r)}
+    <div class="scn"><div class="ic" aria-hidden="true">${r.icon}</div><div><h2 class="q" style="margin:0">${r.title}</h2><div>${esc(r.text)}</div></div></div>
+    <div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div>
+    <div class="steps">
+      ${o.order.map(k => { const all = r.steps.concat(r.fakes || []); const placed = k < o.next; return `<button class="step ${placed ? 'ok' : ''}" data-act="step" data-k="${k}" ${placed ? 'disabled' : ''}><span class="n">${placed ? k + 1 : '?'}</span><span>${esc(all[k])}</span></button>`; }).join('')}
+    </div>
+    <div class="fb" id="fb" aria-live="polite">${o.over ? `
+      <div class="verdict ok">${o.mistakes === 0 ? `Қатесіз! ${esc(tname(team))} тобына +5 бонус` : `Жағдаят орындалды. Қателер саны: ${o.mistakes}`}</div>
+      <button class="btn" data-act="next">Келесі</button>` : `<span>Қазір ${o.next + 1}-қадамды таңдаңдар.</span>`}</div>`), false);
+}
+function step(k) {
+  const st = STAGES[cur.stage], r = st.rounds[cur.i], o = cur.o;
+  if (!o || o.over) return;
+  if (k === o.next) {
+    o.next++; add(r.team, 4); sOk();
+    if (o.next === r.steps.length) { o.over = true; if (o.mistakes === 0) add(r.team, 5); }
+    vOrder(r);
+  } else {
+    o.mistakes++; add(r.team, -1); sBad();
+    vOrder(r);
+    const b = document.querySelector(`.step[data-k="${k}"]`); if (b) { b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 700); }
+  }
+}
+
+function next() {
+  const st = STAGES[cur.stage];
+  cur.i++; cur.o = null; cur.b = null;
+  if (cur.i >= st.rounds.length) return vStageDone();
+  vRound();
+}
+
+function vStageDone() {
+  screen = 'sdone';
+  S.done[cur.stage] = true; save();
+  const st = STAGES[cur.stage], sp = S.sp[cur.stage], max = Math.max(1, ...sp);
+  const nextIdx = S.done.findIndex(d => !d);
+  show(panel(`
+    <div class="done">
+      <div class="crumb">${cur.stage + 1}-кезең аяқталды</div>
+      <h2>${st.name}: нәтиже</h2>
+      <p>Осы кезеңде жиналған ұпайлар:</p>
+      <div class="bars">
+        ${[0,1,2].map(i => `<div class="bar" style="--tc:${TC[i]}"><span>${esc(tname(i))}</span><div class="tr"><i data-w="${Math.max(0, sp[i]) / max * 100}"></i></div><em>${sp[i] >= 0 ? '+' : ''}${sp[i]}</em></div>`).join('')}
+      </div>
+      <div class="row">
+        ${nextIdx === -1
+          ? '<button class="btn" data-act="final">Қорытындыны көру</button>'
+          : `<button class="btn" data-act="stage" data-s="${nextIdx}">Келесі кезең: ${STAGES[nextIdx].name}</button>`}
+        <button class="btn alt" data-act="map">Кезеңдер картасы</button>
+      </div>
+    </div>`));
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.bar .tr i').forEach(i => i.style.width = i.dataset.w + '%')));
+}
+
+function vFinal() {
+  screen = 'final';
+  const rank = S.teams.map((t, i) => ({i, s:t.score})).sort((a, b) => b.s - a.s);
+  const top = rank[0].s;
+  const winners = rank.filter(r => r.s === top);
+  const order = [rank[1], rank[0], rank[2]];
+  const heights = {};
+  const place = r => 1 + rank.filter(x => x.s > r.s).length;
+  rank.forEach(r => heights[r.i] = [190, 140, 100][Math.min(2, place(r) - 1)]);
+  const wtxt = top === 0 ? 'Ұпайлар әлі жиналған жоқ' : winners.length === 1 ? `Жеңімпаз: «${esc(tname(winners[0].i))}» тобы!` : `Жеңімпаздар: ${winners.map(w => '«' + esc(tname(w.i)) + '»').join(' және ')}!`;
+  show(panel(`
+    <div class="final">
+      <h2>${wtxt}</h2>
+      <p class="congrats">Тәуелсіздік күнімен құттықтаймыз!</p>
+      <div class="podium">
+        ${order.map(r => `<div class="pod" style="--tc:${TC[r.i]}"><div class="who">${esc(tname(r.i))}</div><div class="pts">${r.s}</div><div class="blk" style="height:${heights[r.i]}px">${place(r)}</div></div>`).join('')}
+      </div>
+      <p class="winner-note">35 жыл бұрын жарияланған Тәуелсіздік – біздің ортақ мақтанышымыз. Оны сақтау және нығайту әрқайсымыздың білімімізге, адалдығымызға және қиын сәтте сабыр сақтай білуімізге байланысты.</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn" data-act="map">Кезеңдер картасы</button>
+        <button class="btn alt" data-act="reset">Қайта ойнау</button>
+      </div>
+    </div>`));
+  if (top > 0) { sWin(); confetti(); }
+}
+
+/* ---------- Конфетти ---------- */
+function confetti() {
+  const c = $('#confetti'), x = c.getContext('2d');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#F5B82E','#38C6E8','#EE6A4B','#F8EFDC','#00AFCA'];
+  const ps = Array.from({length:160}, () => ({x:Math.random() * c.width, y:-20 - Math.random() * c.height * .6, r:4 + Math.random() * 6, vy:2 + Math.random() * 3.5, vx:-1.5 + Math.random() * 3, a:Math.random() * 6, va:.1 + Math.random() * .2, c:cols[Math.floor(Math.random() * cols.length)]}));
+  const end = performance.now() + 6500;
+  (function f(t) {
+    x.clearRect(0, 0, c.width, c.height);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); x.restore(); });
+    if (t < end) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height);
+  })(performance.now());
+}
+
+/* ---------- Оқиғалар ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  switch (a) {
+    case 'start': S.sound = S.sound; save(); vMap(); break;
+    case 'map': vMap(); break;
+    case 'stage': vIntro(+b.dataset.s); break;
+    case 'go': cur.i = 0; vRound(); break;
+    case 'pick': pick(+b.dataset.v); break;
+    case 'buzz': buzz(+b.dataset.t); break;
+    case 'bpick': bpick(+b.dataset.v); break;
+    case 'step': step(+b.dataset.k); break;
+    case 'next': next(); break;
+    case 'final': vFinal(); break;
+    case 'adj': { const t = +b.dataset.t, d = +b.dataset.d; S.teams[t].score = Math.max(0, S.teams[t].score + d); save(); renderBoard(t, d); break; }
+    case 'sound': S.sound = !S.sound; save(); syncSound(); break;
+    case 'full': if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); break;
+    case 'reset': $('#modal').classList.add('on'); $('[data-act="reset-no"]').focus(); break;
+    case 'reset-no': $('#modal').classList.remove('on'); break;
+    case 'reset-yes': { const snd = S.sound; S = fresh(); S.sound = snd; save(); $('#modal').classList.remove('on'); renderBoard(); syncSound(); vStart(); break; }
+  }
+});
+document.addEventListener('input', e => {
+  const i = e.target.dataset && e.target.dataset.name;
+  if (i == null) return;
+  S.teams[+i].name = e.target.value.trim().slice(0, 18); save(); renderBoard();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') $('#modal').classList.remove('on');
+  if (screen === 'round' && cur.b && !cur.b.over && cur.b.who == null && ['1','2','3'].includes(e.key) && !(e.target.tagName === 'INPUT')) buzz(+e.key - 1);
+});
+function syncSound() {
+  const b = $('#soundBtn'); b.setAttribute('aria-pressed', S.sound); b.textContent = S.sound ? 'Дыбыс қосулы' : 'Дыбыс өшірулі';
+}
+
+renderBoard(); syncSound(); vStart();
+})();
+</script>
+</body>
+</html>
